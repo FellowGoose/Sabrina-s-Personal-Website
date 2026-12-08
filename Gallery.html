@@ -1,0 +1,217 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Webpage</title>
+
+    <link rel="stylesheet" href="Gallerydesign.css">
+</head>
+
+<body>
+ 
+ <!-- MAIN GALLERY -->
+    <main class="gallery-container">
+
+        <!-- PREVIOUS BUTTON -->
+        <button class="page-button previous" onclick="changePage(-1)">
+            
+            <span>◀</span>
+        </button>
+
+
+        <!-- PHOTO ALBUM -->
+        <div class="album">
+
+            <!-- FIRST SPREAD -->
+            <div class="spread active" id="first">
+
+                <section class="album-page">
+
+                    <h2>Welcome To Sab's Favorite Albums</h2>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\paramore album.jpg" onmouseenter="playHoverSound()">
+                        <p>This album has always become my favorite thing to listen to since it was the first ever album I had listen to growing up.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album2.jpg" onmouseenter="">
+                        <p>Second album of the same artist really caught my interest. <p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album3.jpg">
+                        <p> This had mental state decrease down to zero. </p>
+                    </div>
+
+                </section>
+
+
+                <section class="album-page">
+
+					<h2>More</h2>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album4.jpg" >
+                        <p> This album made me cry a million times.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album5.jpg" onmouseenter="playSmithSound()">
+                        <p> It was an album I started listening because of someone I had interest in back then.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album6.jpg">
+                        <p> I keep wondering why I have so many likings to songs that are doomed.</p>
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- SECOND SPREAD -->
+            <div class="spread" id="second">
+
+                <section class="album-page">
+
+                    <h2>More</h2>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album7.jpg">
+                        <p>My tito had recommended me this song. Worth it!</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album8.jpg">
+                        <p>Well, it is normal for a teenage girl to undergo a "certain" phase...</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album9.jpg">
+						<p>I went to her concert once a few months ago, and she made my first concert UNFORGETTABLE.</p>
+                    </div>
+
+                </section>
+
+
+                <section class="album-page">
+
+                    <h2> More</h2>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album10.jpg">
+                        <p>Such an incredible type of music. </p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album11.jpg">
+                        <p> Listening to their album was a life-changer.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\album12.jpg" onmouseenter="playHamiltonSound()">
+                        <p> Best musical theater song I have heard. The show was phenomenal!</p>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+        <button class="page-button next" onclick="changePage(1)">
+            
+            <span>▶</span>
+        </button>
+
+    </main>
+	
+	<!-- BOTTOM PAGE INDICATOR -->
+    <footer class="bottom-bar">
+        <span id="page-number">PAGE 1 / 2</span>
+
+        <div class="page-dots">
+            <span class="dot active-dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <a href="C:\Users\jasmi\OneDrive\Documents\PANESA\new 1.html"" class="return-button">Go Back</a>
+    </footer>
+
+ <script>
+// =====================================
+// PAGE TURNING
+// =====================================
+
+let currentPage = 0;
+
+const spreads = document.querySelectorAll(".spread");
+const dots = document.querySelectorAll(".dot");
+
+function changePage(direction) {
+
+    spreads[currentPage].classList.remove("active");
+
+    if (dots[currentPage]) {
+        dots[currentPage].classList.remove("active-dot");
+    }
+
+    currentPage += direction;
+
+    // Loop to first page
+    if (currentPage >= spreads.length) {
+        currentPage = 0;
+    }
+
+    // Loop to last page
+    if (currentPage < 0) {
+        currentPage = spreads.length - 1;
+    }
+
+    spreads[currentPage].classList.add("active");
+
+    if (dots[currentPage]) {
+        dots[currentPage].classList.add("active-dot");
+    }
+
+    document.getElementById("page-number").textContent =
+        "PAGE " + (currentPage + 1) + " / " + spreads.length;
+}
+
+// =====================================
+// KEYBOARD CONTROLS
+// =====================================
+
+document.addEventListener("keydown", function(event) {
+
+    if (lightbox.style.display === "flex") {
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        return;
+    }
+
+    if (event.key === "ArrowRight" || event.key.toLowerCase() === "w") {
+        changePage(1);
+    }
+
+    if (event.key === "ArrowLeft" || event.key.toLowerCase() === "q") {
+        changePage(-1);
+    }
+	
+});
+
+	
+</script>
+</body>
+</html>

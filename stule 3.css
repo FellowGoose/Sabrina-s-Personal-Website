@@ -1,0 +1,27 @@
+
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    background-color: red;
+    padding: 20px 0;
+    margin-top: 150px;
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+}
+
+.image {
+    flex: 0 0 auto;
+    width: 200px;
+    height: 300px;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 20px;
+}

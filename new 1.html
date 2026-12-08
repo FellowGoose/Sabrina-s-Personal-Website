@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+	<link rel="icon" type="image/jpg" href="C:\Users\jasmi\OneDrive\Documents\PANESA\Cat.jpg">
+    <title>My Website</title>
+</head>
+
+<body>
+
+
+
+    <div class="hero">
+	<video autoplay loop muted plays-inline class="back-video"> 
+	<source src="C:\Users\jasmi\OneDrive\Documents\PANESA\rock.mp4" type="video/mp4">
+	</video>
+	
+	<audio id="bgmusic" loop>
+			<source src="C:\Users\jasmi\OneDrive\Documents\PANESA\Paramore - Misery Business (Lyrics).mp3" type="audio/mpeg" title="Take A Listen!">
+			</audio>
+
+        <nav>
+            <img src="C:\Users\jasmi\OneDrive\Documents\PANESA\rec.png" class="logo" onclick="toggleMusic()">
+
+            <ul>
+                <li><a href="C:\Users\jasmi\OneDrive\Documents\PANESA\new 1.html" onmouseenter="playHoverSound()">HOME</a></li>
+                <li><a href="C:\Users\jasmi\OneDrive\Documents\PANESA\about this page.html" onmouseenter="playHoverSound()">ABOUT</a></li>
+				
+				
+               
+        <li class="dropdown">
+            <a href="#" onmouseenter="playHoverSound()">GALLERY ▾</a>
+
+            <ul class="dropdown-menu">
+                <li><a href="C:\Users\jasmi\OneDrive\Documents\PANESA\gallery 3.html" onmouseenter="playHoverSound()">PICTURES</a></li>
+                <li><a href="C:\Users\jasmi\OneDrive\Documents\PANESA\video.html" onmouseenter="playHoverSound()">VIDEOS</a></li>
+               
+            </ul>
+        </li>
+
+        <li><a href="C:\Users\jasmi\OneDrive\Documents\PANESA\my personal information.html" onmouseenter="playHoverSound()">CONTACT</a></li>
+    </ul>
+</nav>
+		<div class="content">
+		<h1 onmouseenter="playHoverSound()"> Rock 'n Roll! </h1>
+		<a href="C:\Users\jasmi\OneDrive\Documents\PANESA\Gallery.html" onmouseenter="playHoverSound()">Let's Rock</a>
+		
+		</div>
+    </div>
+	
+<script>
+
+	const music = document.getElementById("bgmusic"); 
+
+	function toggleMusic() {
+
+		if (music.paused) {
+		music.play(); 
+		} else {
+		music.pause();
+		}
+	}
+
+	const hoverSound = new Audio("buttonclick.mp3");
+
+	function playHoverSound() {
+		hoverSound.currentTime = 0;
+		hoverSound.play();
+}
+
+</script>
+
+</body>
+</html>
